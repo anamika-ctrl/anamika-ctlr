@@ -322,6 +322,7 @@
             align-items: flex-end; justify-content: flex-start;
         }
         @media (min-width: 768px) { .bookshelf { gap: 4.5rem; } }
+        .work-page { grid-area: 1 / 1; width: 100%; display: flex; flex-direction: column; gap: 36px; } /* Work: page 1 = Case study + Production Work, page 2 = Creative Experiments */
 
         .book-wrapper {
             perspective: 2000px;
@@ -635,8 +636,9 @@
 
                 <section id="work" class="absolute inset-0 w-full h-full z-30 pointer-events-none">
                     <div class="work-showcase-container absolute inset-0 flex flex-col justify-center items-center w-full" style="opacity: 0; transform: translateY(110vh) scale(0.9); transform-origin: center center;">
-                        <div class="work-showcase w-full max-w-[72rem] mx-auto px-4 md:px-16 pb-12 pt-4 pointer-events-auto" style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 36px;">
+                        <div class="work-showcase w-full max-w-[72rem] mx-auto px-4 md:px-16 pb-12 pt-4 pointer-events-auto" style="display: grid; align-items: center; justify-items: start;">
                             
+                            <div class="work-page work-page-1">
                             <div class="w-full text-left">
                                 <h2 class="text-2xl md:text-4xl font-light tracking-tight mb-3 md:mb-4">Case study</h2>
                                 <div class="bookshelf pl-0 md:pl-[5%]">
@@ -741,11 +743,65 @@
 
                             <div class="w-full text-left relative">
                                 <div class="flex items-center justify-between mb-3 md:mb-4">
+                                    <h2 class="creative-exp-title text-2xl md:text-4xl font-light tracking-tight">Production Work</h2>
+                                </div>
+
+                                <div class="bookshelf pl-0 md:pl-[5%]">
+                                    <div class="book-wrapper book-wrapper--sm coming-soon" id="book-6">
+                                        <div class="book">
+                                            <div class="book-pages"></div>
+                                            <div class="book-spine">
+                                                <span class="spine-title">Tenant App</span>
+                                                <span class="spine-dot" style="background:#606366"></span>
+                                            </div>
+                                            <div class="book-interior">
+                                                <div class="interior-top">
+                                                    <span class="interior-chapter" style="color: #606366;">Prod · 01</span>
+                                                    <div class="interior-title">Tenant App</div>
+                                                    <div class="interior-divider" style="background:#606366"></div>
+                                                    <p class="interior-desc">Redesigned the KeysOnRent tenant app, improving onboarding, KYC, rent payments, and property management through intuitive user flows and a consistent design system.</p>
+                                                    <div class="interior-tags">
+                                                        <span class="interior-tag">Production</span>
+                                                        <span class="interior-tag">In progress</span>
+                                                    </div>
+                                                </div>
+                                                <div class="interior-bottom">
+                                                    <span style="font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:#999;font-weight:600;">Coming Soon</span>
+                                                    <span class="interior-page-num">p. 03</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="book-cover">
+                                                <img class="cover-art" 
+                                                     src="https://cdn.jsdelivr.net/gh/anamika-ctrl/anamika-ctlr@fd2d296969a50095e0a1414b5751cd6755b4cdcd/images/Coming%20soon.png" 
+                                                     alt="Coming Soon Cover"
+                                                     referrerpolicy="no-referrer"
+                                                     onerror="this.onerror=null; this.src='https://placehold.co/600x800/333333/ffffff?text=Coming+Soon';">
+                                                <div class="cover-editorial" style="border-left-color: #606366;">
+                                                    <div>
+                                                        <div class="edit-eyebrow">Production · 01</div>
+                                                        <div class="edit-title">Tenant<br>App</div>
+                                                        <div class="edit-desc">Redesigned the KeysOnRent tenant app, improving onboarding, KYC, rent payments, and property management through intuitive user flows and a consistent design system.</div>
+                                                        <span class="inline-block mt-2 text-[0.45rem] font-bold tracking-[0.15em] uppercase bg-white/10 text-white/50 border border-white/20 rounded-full px-2 py-[2px]">In Progress</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="open-hint" style="opacity:0.35;">Coming soon</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="work-page work-page-2" style="opacity: 0; visibility: hidden;">
+                            <div class="w-full text-left relative">
+                                <div class="flex items-center justify-between mb-3 md:mb-4">
                                     <h2 class="creative-exp-title text-2xl md:text-4xl font-light tracking-tight">Creative Experiments</h2>
                                 </div>
 
                                 <div class="bookshelf pl-0 md:pl-[5%]">
-                                    <div class="book-wrapper book-wrapper--sm" id="book-5" onclick="toggleBook(this, 'https://anamika-ctrl.github.io/anamika-ctlr/Codes/Tracker_sketchbook/')">
+                                    <div class="book-wrapper" id="book-5" onclick="toggleBook(this, 'https://anamika-ctrl.github.io/anamika-ctlr/Codes/Tracker_sketchbook/')">
                                         <div class="book">
                                             <div class="book-pages"></div>
                                             <div class="book-spine">
@@ -764,7 +820,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="interior-bottom">
-                                                    <span class="interior-page-num">p. 03</span>
+                                                    <span class="interior-page-num">p. 04</span>
                                                 </div>
                                             </div>
                                             
@@ -789,7 +845,7 @@
                                         </span>
                                     </div>
 
-                                    <div class="book-wrapper book-wrapper--sm" id="book-3" onclick="toggleBook(this, 'https://anamika-ctrl.github.io/WishVault_case-Study/')">
+                                    <div class="book-wrapper" id="book-3" onclick="toggleBook(this, 'https://anamika-ctrl.github.io/WishVault_case-Study/')">
                                         <div class="book">
                                             <div class="book-pages"></div>
                                             <div class="book-spine">
@@ -808,7 +864,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="interior-bottom">
-                                                    <span class="interior-page-num">p. 04</span>
+                                                    <span class="interior-page-num">p. 05</span>
                                                 </div>
                                             </div>
                                             
@@ -834,7 +890,7 @@
                                         </span>
                                     </div>
 
-                                    <div class="book-wrapper book-wrapper--sm" id="book-4" onclick="openVideoModal('0EIUm9HO_Dg')">
+                                    <div class="book-wrapper" id="book-4" onclick="openVideoModal('0EIUm9HO_Dg')">
                                         <div class="book">
                                             <div class="book-pages"></div>
                                             <div class="book-spine">
@@ -853,7 +909,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="interior-bottom">
-                                                    <span class="interior-page-num">p. 05</span>
+                                                    <span class="interior-page-num">p. 06</span>
                                                 </div>
                                             </div>
                                             
@@ -886,7 +942,8 @@
                                     </div>
                                 </div>
                             </div>
-                            
+                        </div>
+                        
                         </div>
 
                         <div class="work-scroll-guide absolute bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none z-30 opacity-0">
@@ -1234,6 +1291,8 @@
                 gsap.set(aboutScrollGuide, { autoAlpha: 0, y: 20 });
                 gsap.set(workScrollGuide, { autoAlpha: 0, y: 20 });
                 gsap.set(".work-showcase-container", { opacity: 0, y: "110vh", scale: 0.9, transformOrigin: "center center" });
+                gsap.set(".work-page-1", { autoAlpha: 1, y: 0, scale: 1, transformOrigin: "center center" });
+                gsap.set(".work-page-2", { autoAlpha: 0, y: "110vh", scale: 0.9, transformOrigin: "center center" });
                 gsap.set("#contact", { autoAlpha: 0, y: "110vh", scale: 0.9, transformOrigin: "center center" });
                 gsap.set(".contact-el", { autoAlpha: 0, y: 40 });
 
@@ -1241,7 +1300,7 @@
                     scrollTrigger: {
                         trigger: masterPin,
                         start: "top top", 
-                        end: "+=9000",
+                        end: "+=11300",
                         pin: true, 
                         scrub: 1, 
                         anticipatePin: 1
@@ -1270,6 +1329,10 @@
                   .to(".work-showcase-container", { opacity: 1, y: "0px", scale: 1, duration: 4, ease: "none" }, "work-start")
                   .to(workScrollGuide, { autoAlpha: 1, y: 0, duration: 2, ease: "power2.out" }, "work-start+=2")
                   
+                  .addLabel("work-page-2", "+=2")
+                  .to(".work-page-1", { y: "-45vh", scale: 0.9, autoAlpha: 0, transformOrigin: "center center", duration: 4, ease: "none" }, "work-page-2")
+                  .to(".work-page-2", { y: "0px", scale: 1, autoAlpha: 1, duration: 4, ease: "none" }, "work-page-2")
+                  
                   .addLabel("work-exit", "+=2") 
                   .to(".work-showcase-container", {
                       y: "-45vh", scale: 0.9, opacity: 0, transformOrigin: "center center", duration: 4, ease: "none"
@@ -1295,10 +1358,13 @@
                     if (targetId === "work") label = isMobile ? "about-exit-mob" : "work-start"; 
                     if (targetId === "contact") label = isMobile ? "work-exit-mob" : "contact-start";
                     
+                    // "Work" lands once the Work section has fully slid in (the label itself is only where its entrance begins)
+                    const labelOffset = (targetId === "work") ? 5 : 0;
+                    
                     if (label) {
                         ScrollTrigger.getAll().forEach(st => {
                             if (st.animation && st.animation.labels && st.animation.labels[label] !== undefined) {
-                                const progress = st.animation.labels[label] / st.animation.duration();
+                                const progress = (st.animation.labels[label] + labelOffset) / st.animation.duration();
                                 const scrollPos = st.start + (st.end - st.start) * progress;
                                 window.scrollTo({ top: scrollPos, behavior: 'smooth' });
                             }
@@ -1337,7 +1403,7 @@
             function fit() {
                 var z = 1;
                 setZoom(z);
-                while (z > 0.4 && showcase.offsetHeight > window.innerHeight) {
+                while (z > 0.4 && showcase.offsetHeight > window.innerHeight - 128) { // keep clear of the header and the scroll icon
                     z = Math.round((z - 0.05) * 100) / 100;
                     setZoom(z);
                 }
