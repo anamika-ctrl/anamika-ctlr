@@ -1367,7 +1367,11 @@
                             if (st.animation && st.animation.labels && st.animation.labels[label] !== undefined) {
                                 const progress = (st.animation.labels[label] + labelOffset) / st.animation.duration();
                                 const scrollPos = st.start + (st.end - st.start) * progress;
-                                window.scrollTo({ top: scrollPos, behavior: 'smooth' });
+                                // jump straight there: scrolling smoothly would play every section in between (About first)
+                                window.scrollTo({ top: scrollPos, behavior: 'instant' });
+                                ScrollTrigger.update();
+                                const follow = st.getTween && st.getTween();
+                                if (follow) follow.progress(1);
                             }
                         });
                     }
