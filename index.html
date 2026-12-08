@@ -169,6 +169,8 @@
         .cta-primary:hover { background: var(--red); color: #fff; transform: translateY(-2px); }
         body.dark-mode .cta-primary { background: #f7f3ed; color: #1a1a1a; }
         body.dark-mode .cta-primary:hover { background: var(--red); color: #fff; }
+        /* Contact button: no transform transition, so it moves with the scroll animation like the other contact items instead of lagging behind it */
+        .contact-cta { transition: background 0.2s, color 0.2s; }
         /* All CTAs share one size: Material 3 button (40px height, 24px side padding, 14px label) */
         .cta-primary, #email-link {
             --cta-w: 264px;
